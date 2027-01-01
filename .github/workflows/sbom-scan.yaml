@@ -1,0 +1,18 @@
+name: 8. Schedule SBOM Vulnerability Scan
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'  # Every Monday at 9 AM UTC
+  workflow_dispatch:
+
+concurrency:
+  group: sbom-scan
+  cancel-in-progress: false
+
+jobs:
+  call-sbom-scan:
+    permissions:
+      contents: read
+    uses: berrybytes/workflows/.github/workflows/sbom-scan.yaml@main
+    secrets:
+      GOOGLE_CHAT_WEBHOOK: ${{ secrets.SBOM_GOOGLE_CHAT_WEBHOOK }}
