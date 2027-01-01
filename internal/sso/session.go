@@ -203,10 +203,10 @@ func (c *RealSSOClient) ConfigureSSOSession(sessionName, startURL, region, scope
 		}
 	}
 
-	newContent.WriteString(fmt.Sprintf("[sso-session %s]\n", sessionName))
-	newContent.WriteString(fmt.Sprintf("sso_start_url = %s\n", startURL))
-	newContent.WriteString(fmt.Sprintf("sso_region = %s\n", region))
-	newContent.WriteString(fmt.Sprintf("sso_registration_scopes = %s\n", scopes))
+	fmt.Fprintf(&newContent, "[sso-session %s]\n", sessionName)
+	fmt.Fprintf(&newContent, "sso_start_url = %s\n", startURL)
+	fmt.Fprintf(&newContent, "sso_region = %s\n", region)
+	fmt.Fprintf(&newContent, "sso_registration_scopes = %s\n", scopes)
 	newContent.WriteString("\n")
 
 	if err := writeConfigFile(configFile, newContent.String()); err != nil {

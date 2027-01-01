@@ -89,12 +89,12 @@ func (c *RealSSOClient) ConfigureAWSProfile(profileName, sessionName, ssoRegion,
 	configContent.WriteString("\n")
 
 	configContent.WriteString("[default]\n")
-	configContent.WriteString(fmt.Sprintf("sso_session = %s\n", sessionName))
-	configContent.WriteString(fmt.Sprintf("sso_account_id = %s\n", accountID))
-	configContent.WriteString(fmt.Sprintf("sso_role_name = %s\n", roleName))
-	configContent.WriteString(fmt.Sprintf("region = %s\n", region))
-	configContent.WriteString(fmt.Sprintf("sso_region = %s\n", ssoRegion))
-	configContent.WriteString(fmt.Sprintf("sso_start_url = %s\n", ssoStartURL))
+	fmt.Fprintf(&configContent, "sso_session = %s\n", sessionName)
+	fmt.Fprintf(&configContent, "sso_account_id = %s\n", accountID)
+	fmt.Fprintf(&configContent, "sso_role_name = %s\n", roleName)
+	fmt.Fprintf(&configContent, "region = %s\n", region)
+	fmt.Fprintf(&configContent, "sso_region = %s\n", ssoRegion)
+	fmt.Fprintf(&configContent, "sso_start_url = %s\n", ssoStartURL)
 	configContent.WriteString("output = json\n")
 
 	tempFile := configFile + ".tmp"

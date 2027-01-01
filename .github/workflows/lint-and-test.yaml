@@ -30,7 +30,7 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.24'
+          go-version: '1.27'
 
       - name: Cache Go modules
         uses: actions/cache@v3
@@ -57,7 +57,7 @@ jobs:
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v7
         with:
-          version: v2.0
+          version: v2.16.0
 
       - name: Install and update pre-commit
         run: pre-commit install && pip install --upgrade pre-commit && pre-commit install-hooks
